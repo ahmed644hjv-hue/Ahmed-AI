@@ -1,0 +1,745 @@
+```css
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #0b1020;
+    color: white;
+    height: 100vh;
+    overflow: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    outline: none;
+}
+
+/* ==========================================
+   APP
+========================================== */
+
+.app {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+}
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.sidebar {
+    width: 270px;
+    background: #11182b;
+    border-right: 1px solid #273452;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    transition: 0.3s;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.brand-icon {
+    width: 45px;
+    height: 45px;
+    background: #3155a5;
+    border-radius: 13px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 23px;
+}
+
+.brand h2 {
+    font-size: 18px;
+}
+
+.brand span {
+    font-size: 12px;
+    color: #8490ad;
+}
+
+/* NEW CHAT */
+
+.new-chat {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 12px;
+
+    background: #3155a5;
+    color: white;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    margin-bottom: 25px;
+}
+
+.new-chat:hover {
+    background: #4169c2;
+}
+
+/* CHAT HISTORY */
+
+.sidebar-title {
+    font-size: 12px;
+    color: #7885a5;
+    margin-bottom: 10px;
+}
+
+.chat-history {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.chat-history button {
+    text-align: left;
+    padding: 12px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: transparent;
+    color: #c9d1e6;
+
+    font-size: 14px;
+}
+
+.chat-history button:hover {
+    background: #1d2945;
+}
+
+/* SIDEBAR BOTTOM */
+
+.sidebar-bottom {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sidebar-bottom button {
+    border: none;
+    background: transparent;
+    color: #aeb8d0;
+
+    text-align: left;
+    padding: 12px;
+    border-radius: 9px;
+}
+
+.sidebar-bottom button:hover {
+    background: #1d2945;
+}
+
+/* ==========================================
+   MAIN
+========================================== */
+
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+/* ==========================================
+   TOP BAR
+========================================== */
+
+.topbar {
+    height: 70px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 10px 20px;
+
+    background: #11182b;
+    border-bottom: 1px solid #273452;
+}
+
+.menu-button {
+    display: none;
+
+    border: none;
+    background: transparent;
+    color: white;
+
+    font-size: 22px;
+    margin-right: 15px;
+}
+
+.top-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mini-logo {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+    background: #263d78;
+}
+
+.top-title h1 {
+    font-size: 17px;
+}
+
+.top-title p {
+    font-size: 11px;
+    color: #8c98b5;
+}
+
+.online-dot {
+    display: inline-block;
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+    background: #39d982;
+}
+
+.clear-button {
+    margin-left: auto;
+
+    border: none;
+    background: transparent;
+
+    color: #aeb9d2;
+
+    font-size: 18px;
+    padding: 10px;
+}
+
+/* ==========================================
+   CHAT
+========================================== */
+
+.chat {
+    flex: 1;
+    overflow-y: auto;
+    padding: 35px 8%;
+}
+
+/* WELCOME */
+
+.welcome {
+    text-align: center;
+    margin-top: 10%;
+}
+
+.welcome-icon {
+    width: 75px;
+    height: 75px;
+
+    margin: auto;
+    margin-bottom: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #263d78;
+    border-radius: 22px;
+
+    font-size: 38px;
+}
+
+.welcome h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #8d99b6;
+}
+
+/* ==========================================
+   MESSAGES
+========================================== */
+
+.message {
+    display: flex;
+    gap: 12px;
+
+    margin-bottom: 22px;
+
+    max-width: 850px;
+}
+
+.message.user {
+    margin-left: auto;
+    flex-direction: row-reverse;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: #263d78;
+}
+
+.user .avatar {
+    background: #3c568f;
+}
+
+.bubble {
+    background: #18233d;
+
+    padding: 13px 16px;
+
+    border-radius: 15px;
+
+    line-height: 1.6;
+}
+
+.user .bubble {
+    background: #294782;
+}
+
+.bubble strong {
+    font-size: 12px;
+    color: #aebeff;
+}
+
+.bubble p {
+    font-size: 15px;
+    margin-top: 3px;
+}
+
+/* ==========================================
+   SUGGESTIONS
+========================================== */
+
+.suggestions {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 10px 20px;
+
+    overflow-x: auto;
+}
+
+.suggestions button {
+    white-space: nowrap;
+
+    border: 1px solid #30405f;
+
+    background: #151f36;
+    color: #c8d0e5;
+
+    padding: 9px 14px;
+
+    border-radius: 20px;
+}
+
+.suggestions button:hover {
+    background: #243457;
+}
+
+/* ==========================================
+   INPUT AREA
+========================================== */
+
+.input-container {
+    padding: 12px 8% 15px;
+
+    background: #11182b;
+}
+
+.input-box {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    max-width: 900px;
+    margin: auto;
+
+    background: #0c1426;
+
+    border: 1px solid #334361;
+
+    border-radius: 16px;
+
+    padding: 5px;
+}
+
+.input-box input {
+    flex: 1;
+    min-width: 0;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+    color: white;
+
+    font-size: 16px;
+
+    padding: 12px;
+}
+
+.input-box input::placeholder {
+    color: #6f7b99;
+}
+
+/* ==========================================
+   PLUS BUTTON
+========================================== */
+
+.plus-button {
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background: transparent;
+
+    color: #aeb9d2;
+
+    font-size: 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: background 0.2s ease;
+}
+
+.plus-button:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* ==========================================
+   MICROPHONE BUTTON
+========================================== */
+
+.voice-button {
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    border: none !important;
+    outline: none !important;
+
+    border-radius: 50%;
+
+    background: transparent !important;
+
+    color: #aeb9d2;
+
+    font-size: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    box-shadow: none !important;
+
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.voice-button:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.voice-button:focus,
+.voice-button:active {
+    background: transparent !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* ==========================================
+   SEND BUTTON
+========================================== */
+
+.send-button {
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 12px;
+
+    background: #3155a5;
+    color: white;
+
+    font-size: 18px;
+}
+
+.send-button:hover {
+    background: #416bc3;
+}
+
+.send-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   UPLOAD MENU
+========================================== */
+
+.upload-menu {
+    display: none;
+
+    position: absolute;
+
+    bottom: 55px;
+    left: 5px;
+
+    width: 180px;
+
+    padding: 8px;
+
+    background: #1e293b;
+
+    border: 1px solid #334155;
+
+    border-radius: 12px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+
+    z-index: 1000;
+}
+
+.upload-menu.show {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.upload-menu button {
+    width: 100%;
+
+    padding: 10px 12px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: transparent;
+    color: white;
+
+    text-align: left;
+
+    font-size: 14px;
+}
+
+.upload-menu button:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.footer-text {
+    text-align: center;
+
+    color: #66728f;
+
+    font-size: 10px;
+
+    margin-top: 7px;
+}
+
+/* ==========================================
+   POPUP
+========================================== */
+
+.popup {
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.65);
+
+    align-items: center;
+    justify-content: center;
+
+    z-index: 10;
+}
+
+.popup-content {
+    position: relative;
+
+    width: 350px;
+
+    background: #18233d;
+
+    border: 1px solid #344566;
+
+    border-radius: 18px;
+
+    padding: 25px;
+}
+
+.popup-content h2 {
+    margin-bottom: 8px;
+}
+
+.popup-content p {
+    color: #8f9bb6;
+    margin-bottom: 20px;
+}
+
+.close-popup {
+    position: absolute;
+
+    right: 15px;
+    top: 12px;
+
+    border: none;
+    background: transparent;
+
+    color: white;
+
+    font-size: 25px;
+}
+
+.setting-button {
+    width: 100%;
+
+    padding: 12px;
+
+    margin-top: 8px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #26395f;
+    color: white;
+}
+
+.setting-button:hover {
+    background: #34518a;
+}
+
+/* ==========================================
+   SURFACE COLORS
+========================================== */
+
+body.surface-blue {
+    --surface-color: #2563eb;
+}
+
+body.surface-purple {
+    --surface-color: #7c3aed;
+}
+
+body.surface-green {
+    --surface-color: #16a34a;
+}
+
+body.surface-orange {
+    --surface-color: #ea580c;
+}
+
+body.surface-red {
+    --surface-color: #dc2626;
+}
+
+body.surface-pink {
+    --surface-color: #db2777;
+}
+
+body[class*="surface-"] .topbar,
+body[class*="surface-"] .sidebar {
+    border-color: var(--surface-color);
+}
+
+body[class*="surface-"] .brand-icon,
+body[class*="surface-"] .mini-logo,
+body[class*="surface-"] .welcome-icon,
+body[class*="surface-"] .send-button {
+    background: var(--surface-color);
+}
+
+body[class*="surface-"] .input-box {
+    border-color: var(--surface-color);
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 700px) {
+
+    .sidebar {
+        position: fixed;
+        left: -280px;
+        top: 0;
+        bottom: 0;
+
+        z-index: 5;
+    }
+
+    .sidebar.open {
+        left: 0;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    .chat {
+        padding: 25px 15px;
+    }
+
+    .input-container {
+        padding: 10px 12px;
+    }
+
+    .welcome h1 {
+        font-size: 24px;
+    }
+
+    .suggestions {
+        justify-content: flex-start;
+    }
+}
+```

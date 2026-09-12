@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ahmed AI</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ========================================== -->
+    <!-- SIDEBAR -->
+    <!-- ========================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                🤖
+            </div>
+
+            <div>
+                <h2>Ahmed AI</h2>
+                <span>AI Assistant</span>
+            </div>
+
+        </div>
+
+
+        <button
+            class="new-chat"
+            onclick="newChat()">
+
+            ＋ New Chat
+
+        </button>
+
+
+        <div class="sidebar-title">
+            Recent Chats
+        </div>
+
+
+        <div class="chat-history">
+
+            <button onclick="loadChat('Maths Help')">
+                ➗ Maths Help
+            </button>
+
+            <button onclick="loadChat('Python Project')">
+                💻 Python Project
+            </button>
+
+            <button onclick="loadChat('School Questions')">
+                📚 School Questions
+            </button>
+
+        </div>
+
+
+        <div class="sidebar-bottom">
+
+            <button onclick="showSettings()">
+                ⚙️ Settings
+            </button>
+
+            <button onclick="showAbout()">
+                ℹ️ About Ahmed AI
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ========================================== -->
+    <!-- MAIN -->
+    <!-- ========================================== -->
+
+    <section class="main">
+
+
+        <!-- ====================================== -->
+        <!-- TOP BAR -->
+        <!-- ====================================== -->
+
+        <header class="topbar">
+
+            <button
+                class="menu-button"
+                onclick="toggleSidebar()">
+
+                ☰
+
+            </button>
+
+
+            <div class="top-title">
+
+                <div class="mini-logo">
+                    🤖
+                </div>
+
+                <div>
+
+                    <h1>
+                        Ahmed AI
+                    </h1>
+
+                    <p>
+                        <span class="online-dot"></span>
+                        Online
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="clear-button"
+                onclick="clearChat()">
+
+                🗑️
+
+            </button>
+
+        </header>
+
+
+        <!-- ====================================== -->
+        <!-- CHAT -->
+        <!-- ====================================== -->
+
+        <main
+            id="chat"
+            class="chat">
+
+            <div class="welcome">
+
+                <div class="welcome-icon">
+                    🤖
+                </div>
+
+                <h1>
+                    Welcome to Ahmed AI
+                </h1>
+
+                <p>
+                    Your personal AI assistant.
+                    Ask me anything!
+                </p>
+
+            </div>
+
+        </main>
+
+
+        <!-- ====================================== -->
+        <!-- SUGGESTIONS -->
+        <!-- ====================================== -->
+
+        <div class="suggestions">
+
+            <button
+                onclick="askQuestion('Help me with maths')">
+
+                ➗ Maths
+
+            </button>
+
+
+            <button
+                onclick="askQuestion('Help me learn Python')">
+
+                💻 Python
+
+            </button>
+
+
+            <button
+                onclick="askQuestion('Explain photosynthesis')">
+
+                🌱 Science
+
+            </button>
+
+
+            <button
+                onclick="askQuestion('Give me a fun fact')">
+
+                💡 Fun Fact
+
+            </button>
+
+        </div>
+
+
+        <!-- ====================================== -->
+        <!-- INPUT AREA -->
+        <!-- ====================================== -->
+
+        <footer class="input-container">
+
+            <div class="input-box">
+
+
+                <!-- ================================= -->
+                <!-- PLUS BUTTON -->
+                <!-- ================================= -->
+
+                <button
+                    type="button"
+                    class="plus-button"
+                    id="plusButton"
+                    onclick="toggleUploadMenu()">
+
+                    ＋
+
+                </button>
+
+
+                <!-- ================================= -->
+                <!-- UPLOAD MENU -->
+                <!-- ================================= -->
+
+                <div
+                    class="upload-menu"
+                    id="uploadMenu">
+
+                    <button
+                        type="button"
+                        onclick="selectFile('image/*')">
+
+                        🖼️ Picture
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        onclick="selectFile('video/*')">
+
+                        🎥 Video
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        onclick="selectFile('.pdf,.txt,.doc,.docx')">
+
+                        📄 File
+
+                    </button>
+
+                </div>
+
+
+                <!-- ================================= -->
+                <!-- HIDDEN FILE INPUT -->
+                <!-- ================================= -->
+
+                <input
+                    type="file"
+                    id="fileInput"
+                    hidden
+                    onchange="handleFileSelect(event)"
+                >
+
+
+                <!-- ================================= -->
+                <!-- MESSAGE INPUT -->
+                <!-- ================================= -->
+
+                <input
+                    type="text"
+                    id="userInput"
+                    placeholder="Message Ahmed AI..."
+                    autocomplete="off"
+                >
+
+
+                <!-- ================================= -->
+                <!-- VOICE -->
+                <!-- ================================= -->
+
+                <button
+                    type="button"
+                    class="voice-button"
+                    id="voiceButton"
+                    onclick="startDictation()">
+
+                    🎤
+
+                </button>
+
+
+                <!-- ================================= -->
+                <!-- SEND -->
+                <!-- ================================= -->
+
+                <button
+                    type="button"
+                    class="send-button"
+                    id="sendButton"
+                    onclick="sendMessage()">
+
+                    ➤
+
+                </button>
+
+            </div>
+
+
+            <p class="footer-text">
+
+                Ahmed AI can make mistakes.
+                Check important information.
+
+            </p>
+
+        </footer>
+
+    </section>
+
+</div>
+
+
+<!-- ========================================== -->
+<!-- SETTINGS POPUP -->
+<!-- ========================================== -->
+
+<div
+    id="settingsPopup"
+    class="popup">
+
+    <div class="popup-content">
+
+
+        <!-- CLOSE -->
+        <button
+            class="close-popup"
+            onclick="closePopup()">
+
+            ×
+
+        </button>
+
+
+        <h2>
+            ⚙️ Settings
+        </h2>
+
+
+        <p>
+            Ahmed AI Settings
+        </p>
+
+
+        <!-- ====================================== -->
+        <!-- THEME -->
+        <!-- ====================================== -->
+
+        <button
+            class="setting-button"
+            onclick="showThemeOptions()">
+
+            🎨 Theme
+
+        </button>
+
+
+        <!-- ====================================== -->
+        <!-- THEME OPTIONS -->
+        <!-- ====================================== -->
+
+        <div
+            id="themeOptions"
+            class="theme-options"
+            style="display: none;">
+
+
+            <!-- DARK -->
+            <button
+                class="setting-button"
+                onclick="setTheme('dark')">
+
+                🌙 Dark Mode
+
+            </button>
+
+
+            <!-- LIGHT -->
+            <button
+                class="setting-button"
+                onclick="setTheme('light')">
+
+                ☀️ Light Mode
+
+            </button>
+
+
+            <!-- SURFACE -->
+            <button
+                class="setting-button"
+                onclick="showSurfaceColors()">
+
+                🎨 Customize Surface
+
+            </button>
+
+
+            <!-- ================================== -->
+            <!-- SURFACE COLORS -->
+            <!-- ================================== -->
+
+            <div
+                id="surfaceColors"
+                class="surface-colors"
+                style="display: none;">
+
+                <p>
+                    Choose a surface color:
+                </p>
+
+
+                <button
+                    class="color-option blue"
+                    onclick="setSurfaceColor('blue')">
+
+                    🔵 Blue
+
+                </button>
+
+
+                <button
+                    class="color-option purple"
+                    onclick="setSurfaceColor('purple')">
+
+                    🟣 Purple
+
+                </button>
+
+
+                <button
+                    class="color-option green"
+                    onclick="setSurfaceColor('green')">
+
+                    🟢 Green
+
+                </button>
+
+
+                <button
+                    class="color-option orange"
+                    onclick="setSurfaceColor('orange')">
+
+                    🟠 Orange
+
+                </button>
+
+
+                <button
+                    class="color-option red"
+                    onclick="setSurfaceColor('red')">
+
+                    🔴 Red
+
+                </button>
+
+
+                <button
+                    class="color-option pink"
+                    onclick="setSurfaceColor('pink')">
+
+                    🩷 Pink
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- CLOSE SETTINGS -->
+
+        <button
+            class="setting-button"
+            onclick="closePopup()">
+
+            Close
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================== -->
+<!-- JAVASCRIPT -->
+<!-- ========================================== -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
