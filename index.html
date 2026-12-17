@@ -7,141 +7,99 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
 <div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-icon">🤖</div><div><h2>Ahmed AI</h2><span>AI Assistant</span></div></div>
+    <div id="authArea"></div>
+    <button class="new-chat" id="newChatBtn">+ New Chat</button>
+    <p class="sidebar-title">Recent Chats</p>
+    <div class="chat-history" id="chatHistory"></div>
+    <div class="sidebar-bottom">
+      <button id="settingsBtn">⚙ Settings</button>
+      <button id="aboutBtn">ℹ About Ahmed AI</button>
+    </div>
+  </aside>
 
-<!-- SIDEBAR -->
-<aside class="sidebar" id="sidebar">
-<div class="brand">
-<div class="brand-icon">🤖</div>
-<div><h2>Ahmed AI</h2><span>AI Assistant</span></div>
-</div>
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-button" id="menuBtn">☰</button>
+      <div class="top-title"><div class="mini-logo">🤖</div><div><h1>Ahmed AI</h1><p><span class="online-dot"></span> Online</p></div></div>
+      <div class="top-auth" id="topAuth"></div>
+      <button class="clear-button" id="clearBtn" title="Clear chat">🗑</button>
+    </header>
 
-<!-- LOGIN / SIGNUP AREA -->
-<div id="authArea">
-<div id="loggedOutBox">
-<button class="new-chat" onclick="openAuth('login')">🔑 Log In</button>
-<button class="auth-secondary" onclick="openAuth('signup')">✨ Sign Up Free</button>
-</div>
-<div id="loggedInBox" style="display:none">
-<div class="user-card">
-<div class="user-avatar" id="userAvatar">A</div>
-<div class="user-info"><b id="userName">User</b><span id="userEmail">email</span></div>
-<button class="logout-btn" onclick="logout()">↪</button>
-</div>
-</div>
-</div>
+    <section class="chat" id="chatBox">
+      <div class="welcome" id="welcome">
+        <div class="welcome-icon">🤖</div>
+        <h1>Welcome to Ahmed AI</h1>
+        <p>Your personal AI assistant.<br>Ask me anything!</p>
+        <div id="welcomeAuth" style="margin-top:18px;display:flex;gap:10px;justify-content:center"></div>
+      </div>
+    </section>
 
-<button class="new-chat" onclick="newChat()">＋ New Chat</button>
-<div class="sidebar-title">Recent Chats</div>
-<div class="chat-history" id="chatHistory"></div>
-<div class="sidebar-bottom">
-<button onclick="showSettings()">⚙ Settings</button>
-<button onclick="showAbout()">ℹ About Ahmed AI</button>
-</div>
-</aside>
+    <div class="suggestions">
+      <button data-q="Help me with Maths">➗ Maths</button>
+      <button data-q="Teach me Python">💻 Python</button>
+      <button data-q="Tell me a Science fact">🔬 Science</button>
+      <button data-q="Tell me a Fun Fact">💡 Fun Fact</button>
+    </div>
 
-<!-- MAIN -->
-<section class="main">
-<header class="topbar">
-<button class="menu-button" onclick="toggleSidebar()">☰</button>
-<div class="top-title">
-<div class="mini-logo">🤖</div>
-<div><h1>Ahmed AI</h1><p><span class="online-dot"></span> Online</p></div>
-</div>
-<div class="top-auth" id="topAuth">
-<button class="top-login" onclick="openAuth('login')">Log In</button>
-<button class="top-signup" onclick="openAuth('signup')">Sign Up</button>
-</div>
-<button class="clear-button" onclick="clearChat()">🗑</button>
-</header>
-
-<main id="chat" class="chat">
-<div class="welcome">
-<div class="welcome-icon">🤖</div>
-<h1>Welcome to Ahmed AI</h1>
-<p>Your personal AI assistant.<br>Ask me anything!</p>
-<div style="margin-top:18px">
-<button class="welcome-login" onclick="openAuth('login')">🔑 Log In</button>
-<button class="welcome-signup" onclick="openAuth('signup')">✨ Create Free Account</button>
-</div>
-</div>
-</main>
-
-<div class="suggestions">
-<button onclick="askQuestion('Help me with maths')">➗ Maths</button>
-<button onclick="askQuestion('Help me learn Python')">💻 Python</button>
-<button onclick="askQuestion('Explain photosynthesis')">🌱 Science</button>
-<button onclick="askQuestion('Give me a fun fact')">💡 Fun Fact</button>
+    <div class="input-container">
+      <div class="input-box">
+        <button class="plus-button" id="plusBtn">+</button>
+        <div class="upload-menu" id="uploadMenu">
+          <button id="uploadBtn">📎 Upload file</button>
+          <button id="photoBtn">🖼 Upload photo</button>
+        </div>
+        <input type="file" id="fileInput" hidden>
+        <input id="messageInput" placeholder="Message Ahmed AI..." autocomplete="off">
+        <button class="voice-button" id="voiceBtn">🎤</button>
+        <button class="send-button" id="sendBtn">➤</button>
+      </div>
+      <p class="footer-text">Ahmed AI can make mistakes. Check important information.</p>
+    </div>
+  </main>
 </div>
 
-<footer class="input-container">
-<div class="input-box">
-<button type="button" class="plus-button" onclick="toggleUploadMenu()">＋</button>
-<div class="upload-menu" id="uploadMenu">
-<button type="button" onclick="selectFile('image/*')">🖼 Picture</button>
-<button type="button" onclick="selectFile('video/*')">🎥 Video</button>
-<button type="button" onclick="selectFile('.pdf,.txt,.doc,.docx')">📄 File</button>
-</div>
-<input type="file" id="fileInput" hidden onchange="handleFileSelect(event)">
-<input type="text" id="userInput" placeholder="Message Ahmed AI..." autocomplete="off">
-<button type="button" class="voice-button" id="voiceButton" onclick="startDictation()">🎤</button>
-<button type="button" class="send-button" id="sendButton" onclick="sendMessage()">➤</button>
-</div>
-<p class="footer-text">Ahmed AI can make mistakes. Check important information.</p>
-</footer>
-</section>
+<div class="popup" id="settingsPopup">
+  <div class="popup-content">
+    <button class="close-popup" data-close="settingsPopup">×</button>
+    <h2>⚙ Settings</h2><p>Ahmed AI Settings</p>
+    <button class="setting-button" id="themeBtn">🎨 Theme</button>
+    <button class="setting-button" data-close="settingsPopup">Close</button>
+  </div>
 </div>
 
-<!-- LOGIN / SIGNUP POPUP -->
-<div id="authPopup" class="popup">
-<div class="popup-content auth-popup">
-<button class="close-popup" onclick="closeAuth()">×</button>
-<div class="auth-logo">🤖</div>
-<h2 id="authTitle">Welcome back</h2>
-<p id="authSubtitle">Log in to continue to Ahmed AI</p>
-<div class="auth-tabs">
-<button id="tabLogin" class="auth-tab active" onclick="switchAuthTab('login')">Log In</button>
-<button id="tabSignup" class="auth-tab" onclick="switchAuthTab('signup')">Sign Up</button>
-</div>
-<button class="google-btn" onclick="loginWithGoogle()"><span class="g-logo">G</span> Continue with Google</button>
-<div class="auth-divider"><span>or with email</span></div>
-<div id="signupNameField" style="display:none">
-<label>Name</label><input id="authName" type="text" placeholder="Your name">
-</div>
-<label>Email</label><input id="authEmail" type="email" placeholder="you@example.com">
-<label>Password</label><input id="authPassword" type="password" placeholder="Min 6 characters">
-<p id="authError" class="auth-error"></p>
-<button id="authSubmit" class="auth-submit" onclick="submitAuth()">Log In →</button>
-<p class="auth-note">By continuing, you agree to use Ahmed AI for learning.</p>
-</div>
+<div class="popup" id="aboutPopup">
+  <div class="popup-content">
+    <button class="close-popup" data-close="aboutPopup">×</button>
+    <h2>About Ahmed AI</h2><p>Your personal AI assistant. Ask me anything!</p>
+    <button class="setting-button" data-close="aboutPopup">Close</button>
+  </div>
 </div>
 
-<!-- SETTINGS POPUP -->
-<div id="settingsPopup" class="popup">
-<div class="popup-content">
-<button class="close-popup" onclick="closePopup()">×</button>
-<h2>⚙ Settings</h2><p>Ahmed AI Settings</p>
-<button class="setting-button" onclick="showThemeOptions()">🎨 Theme</button>
-<div id="themeOptions" class="theme-options" style="display:none;">
-<button class="setting-button" onclick="setTheme('dark')">🌙 Dark Mode</button>
-<button class="setting-button" onclick="setTheme('light')">☀ Light Mode</button>
-<button class="setting-button" onclick="showSurfaceColors()">🎨 Customize Surface</button>
-<div id="surfaceColors" class="surface-colors" style="display:none;">
-<p>Choose a surface color:</p>
-<button class="color-option blue" onclick="setSurfaceColor('blue')">🔵 Blue</button>
-<button class="color-option purple" onclick="setSurfaceColor('purple')">🟣 Purple</button>
-<button class="color-option green" onclick="setSurfaceColor('green')">🟢 Green</button>
-<button class="color-option orange" onclick="setSurfaceColor('orange')">🟠 Orange</button>
-<button class="color-option red" onclick="setSurfaceColor('red')">🔴 Red</button>
-<button class="color-option pink" onclick="setSurfaceColor('pink')">🩷 Pink</button>
-</div>
-</div>
-<button class="setting-button" onclick="closePopup()">Close</button>
-</div>
+<div class="popup" id="authPopup">
+  <div class="popup-content auth-popup">
+    <button class="close-popup" data-close="authPopup">×</button>
+    <div class="auth-logo">🤖</div>
+    <h2 id="authTitle">Welcome back</h2>
+    <p id="authSub">Log in to Ahmed AI</p>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="loginTab">Log In</button>
+      <button class="auth-tab" id="signupTab">Sign Up</button>
+    </div>
+    <button class="google-btn" id="googleBtn"><span class="g-logo">G</span> Continue with Google</button>
+    <div class="auth-divider">or</div>
+    <div id="nameWrap" style="display:none"><label>Your name</label><input id="authName" placeholder="Ahmed Ali"></div>
+    <label>Email</label><input id="authEmail" type="email" placeholder="you@gmail.com">
+    <label>Password</label><input id="authPassword" type="password" placeholder="••••••••">
+    <p class="auth-error" id="authError"></p>
+    <button class="auth-submit" id="authSubmit">Log In</button>
+    <p class="auth-note">Your account is saved on this device.</p>
+  </div>
 </div>
 
-<div id="toast" class="toast"></div>
+<div class="toast" id="toast"></div>
 <script src="script.js"></script>
 </body>
 </html>
