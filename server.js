@@ -24,7 +24,7 @@ Do not invent facts. If uncertain, say so.`;
 function instantAnswer(message){
  const m=message.toLowerCase().trim();
  if(/(who|what).*(made|created|developed|developer|owner|built)|your (developer|owner|creator)|who are you|what are you|about ahmed ai/.test(m))
-  return "I was made by 【entity-Ahmed Ali¦canonical_name=Ahmed Ali】, a 7th standard student who studies in Pearl Drop School. He is my developer and owner.";
+  return "I was made by Ahmed Ali, a 7th standard student who studies in Pearl Drop School. He is my developer and owner.";
  if(/^(hi|hello|hey|hii+|salam|assalamualaikum)[!. ]*$/.test(m))return "Hello! How can I help you today?";
  if(/^good morning[!. ]*$/.test(m))return "Good morning! How can I help you today?";
  if(/^good afternoon[!. ]*$/.test(m))return "Good afternoon! How can I help you today?";
