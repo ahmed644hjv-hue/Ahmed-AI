@@ -1,105 +1,64 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ahmed AI</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ahmed AI</title><link rel="stylesheet" href="style.css">
+</head><body>
 <div class="app">
-  <aside class="sidebar" id="sidebar">
-    <div class="brand"><div class="brand-icon">🤖</div><div><h2>Ahmed AI</h2><span>AI Assistant</span></div></div>
-    <div id="authArea"></div>
-    <button class="new-chat" id="newChatBtn">+ New Chat</button>
-    <p class="sidebar-title">Recent Chats</p>
-    <div class="chat-history" id="chatHistory"></div>
-    <div class="sidebar-bottom">
-      <button id="settingsBtn">⚙ Settings</button>
-      <button id="aboutBtn">ℹ About Ahmed AI</button>
-    </div>
-  </aside>
-
-  <main class="main">
-    <header class="topbar">
-      <button class="menu-button" id="menuBtn">☰</button>
-      <div class="top-title"><div class="mini-logo">🤖</div><div><h1>Ahmed AI</h1><p><span class="online-dot"></span> Online</p></div></div>
-      <div class="top-auth" id="topAuth"></div>
-      <button class="clear-button" id="clearBtn" title="Clear chat">🗑</button>
-    </header>
-
-    <section class="chat" id="chatBox">
-      <div class="welcome" id="welcome">
-        <div class="welcome-icon">🤖</div>
-        <h1>Welcome to Ahmed AI</h1>
-        <p>Your personal AI assistant.<br>Ask me anything!</p>
-        <div id="welcomeAuth" style="margin-top:18px;display:flex;gap:10px;justify-content:center"></div>
-      </div>
-    </section>
-
-    <div class="suggestions">
-      <button data-q="Help me with Maths">➗ Maths</button>
-      <button data-q="Teach me Python">💻 Python</button>
-      <button data-q="Tell me a Science fact">🔬 Science</button>
-      <button data-q="Tell me a Fun Fact">💡 Fun Fact</button>
-    </div>
-
-    <div class="input-container">
-      <div class="input-box">
-        <button class="plus-button" id="plusBtn">+</button>
-        <div class="upload-menu" id="uploadMenu">
-          <button id="uploadBtn">📎 Upload file</button>
-          <button id="photoBtn">🖼 Upload photo</button>
-        </div>
-        <input type="file" id="fileInput" hidden>
-        <input id="messageInput" placeholder="Message Ahmed AI..." autocomplete="off">
-        <button class="voice-button" id="voiceBtn">🎤</button>
-        <button class="send-button" id="sendBtn">➤</button>
-      </div>
-      <p class="footer-text">Ahmed AI can make mistakes. Check important information.</p>
-    </div>
-  </main>
+<aside class="sidebar" id="sidebar">
+<div class="brand"><div class="brand-icon">🤖</div><div><h2>Ahmed AI</h2><span>AI Assistant</span></div></div>
+<div id="authArea"></div>
+<button class="new-chat" id="newChatBtn">+ New Chat</button>
+<p class="sidebar-title">Recent Chats</p>
+<div class="chat-history" id="chatHistory"></div>
+<div class="sidebar-bottom"><button id="settingsBtn">⚙ Settings</button><button id="aboutBtn">ℹ About Ahmed AI</button></div>
+</aside>
+<main class="main">
+<header class="topbar">
+<button class="menu-button" id="menuBtn">☰</button>
+<div class="top-title"><div class="mini-logo">🤖</div><div><h1>Ahmed AI</h1><p><span class="online-dot"></span> Online</p></div></div>
+<div class="top-auth" id="topAuth"></div>
+<button class="clear-button" id="clearBtn">🗑</button>
+</header>
+<section class="chat" id="chatBox"></section>
+<div class="suggestions">
+<button data-q="Help me with Maths">➗ Maths</button><button data-q="Teach me Python">💻 Python</button>
+<button data-q="Tell me a Science fact">🔬 Science</button><button data-q="Tell me a Fun Fact">💡 Fun Fact</button>
 </div>
+<div class="input-container"><div class="input-box">
+<button class="plus-button" id="plusBtn">+</button>
+<div class="upload-menu" id="uploadMenu"><button id="uploadBtn">📎 Upload file</button><button id="photoBtn">🖼 Upload photo</button></div>
+<input type="file" id="fileInput" hidden>
+<input id="messageInput" placeholder="Message Ahmed AI..." autocomplete="off">
+<button class="voice-button" id="voiceBtn">🎤</button>
+<button class="send-button" id="sendBtn">➤</button>
+</div><p class="footer-text">Ahmed AI can make mistakes. Check important information.</p></div>
+</main></div>
 
-<div class="popup" id="settingsPopup">
-  <div class="popup-content">
-    <button class="close-popup" data-close="settingsPopup">×</button>
-    <h2>⚙ Settings</h2><p>Ahmed AI Settings</p>
-    <button class="setting-button" id="themeBtn">🎨 Theme</button>
-    <button class="setting-button" data-close="settingsPopup">Close</button>
-  </div>
-</div>
+<div class="popup" id="settingsPopup"><div class="popup-content">
+<button class="close-popup" data-close="settingsPopup">×</button><h2>⚙ Settings</h2><p>Ahmed AI Settings</p>
+<button class="setting-button" id="themeBtn">🎨 Theme</button><button class="setting-button" data-close="settingsPopup">Close</button>
+</div></div>
 
-<div class="popup" id="aboutPopup">
-  <div class="popup-content">
-    <button class="close-popup" data-close="aboutPopup">×</button>
-    <h2>About Ahmed AI</h2><p>Your personal AI assistant. Ask me anything!</p>
-    <button class="setting-button" data-close="aboutPopup">Close</button>
-  </div>
-</div>
+<div class="popup" id="aboutPopup"><div class="popup-content">
+<button class="close-popup" data-close="aboutPopup">×</button><h2>About Ahmed AI</h2>
+<p>I was made by 【entity-Ahmed Ali¦canonical_name=Ahmed Ali】, a 7th standard student who studies in Pearl Drop School.</p>
+<button class="setting-button" data-close="aboutPopup">Close</button>
+</div></div>
 
-<div class="popup" id="authPopup">
-  <div class="popup-content auth-popup">
-    <button class="close-popup" data-close="authPopup">×</button>
-    <div class="auth-logo">🤖</div>
-    <h2 id="authTitle">Welcome back</h2>
-    <p id="authSub">Log in to Ahmed AI</p>
-    <div class="auth-tabs">
-      <button class="auth-tab active" id="loginTab">Log In</button>
-      <button class="auth-tab" id="signupTab">Sign Up</button>
-    </div>
-    <button class="google-btn" id="googleBtn"><span class="g-logo">G</span> Continue with Google</button>
-    <div class="auth-divider">or</div>
-    <div id="nameWrap" style="display:none"><label>Your name</label><input id="authName" placeholder="Ahmed Ali"></div>
-    <label>Email</label><input id="authEmail" type="email" placeholder="you@gmail.com">
-    <label>Password</label><input id="authPassword" type="password" placeholder="••••••••">
-    <p class="auth-error" id="authError"></p>
-    <button class="auth-submit" id="authSubmit">Log In</button>
-    <p class="auth-note">Your account is saved on this device.</p>
-  </div>
-</div>
+<div class="popup" id="authPopup"><div class="popup-content auth-popup">
+<button class="close-popup" data-close="authPopup">×</button>
+<div class="auth-logo">🤖</div><h2 id="authTitle">Welcome back</h2><p id="authSub">Log in to Ahmed AI</p>
+<div class="auth-tabs"><button class="auth-tab active" id="loginTab">Log In</button><button class="auth-tab" id="signupTab">Sign Up</button></div>
+<button class="google-btn" id="googleBtn"><span class="g-logo">G</span> Continue with Google</button>
+<div class="auth-divider">or</div>
+<div id="nameWrap" style="display:none"><label>Your name</label><input id="authName" placeholder="【entity-Ahmed Ali¦canonical_name=Ahmed Ali】"></div>
+<label>Email</label><input id="authEmail" type="email" placeholder="you@gmail.com">
+<label>Password</label><input id="authPassword" type="password" placeholder="••••••••">
+<p class="auth-error" id="authError"></p>
+<button class="auth-submit" id="authSubmit">Log In</button>
+<p class="auth-note">Your account is saved on this device.</p>
+</div></div>
 
 <div class="toast" id="toast"></div>
 <script src="script.js"></script>
-</body>
-</html>
+</body></html>
